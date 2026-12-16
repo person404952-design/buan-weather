@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>부안 주말 날씨 · 한눈에 보기</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text-sub: #475569;
+    --border: #e2e8f0;
+    --green-bg: #ecfdf5;
+    --green-fg: #065f46;
+    --green-bd: #a7f3d0;
+    --amber-bg: #fffbeb;
+    --amber-fg: #92400e;
+    --amber-bd: #fde68a;
+    --blue-bg: #eff6ff;
+    --blue-fg: #1e40af;
+    --blue-bd: #bfdbfe;
+    --accent: #0f172a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #090d14;
+      --surface: #111827;
+      --card: #161f2e;
+      --text: #f8fafc;
+      --text-sub: #cbd5e1;
+      --border: #263244;
+      --green-bg: #062c20;
+      --green-fg: #6ee7b7;
+      --green-bd: #065f46;
+      --amber-bg: #2b1d05;
+      --amber-fg: #fcd34d;
+      --amber-bd: #78350f;
+      --blue-bg: #0c2344;
+      --blue-fg: #93c5fd;
+      --blue-bd: #1e3a8a;
+      --accent: #f8fafc;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .stamp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-sub);
+    white-space: nowrap;
+  }
+
+  /* 3-day Traffic Light Strip */
+  .day-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .day-pill {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--surface);
+    transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+  .day-pill.ok { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+  .day-pill.warn { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+  .day-pill.snow { background: var(--blue-bg); border-color: var(--blue-bd); color: var(--blue-fg); }
+  .day-pill.active {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .day-pill .d-title { font-size: 14px; font-weight: 800; }
+  .day-pill .d-status { font-size: 13px; font-weight: 700; margin-top: 3px; }
+  .day-pill .d-sub { font-size: 11.5px; opacity: 0.85; margin-top: 2px; }
+
+  /* Verdict Box */
+  .verdict {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .verdict-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .verdict-desc {
+    font-size: 14.5px;
+    color: var(--text-sub);
+  }
+
+  /* Route Filter Chips (only when relevant or always visible) */
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-bottom: 8px;
+  }
+  .route-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .route-chips::-webkit-scrollbar { display: none; }
+  .r-chip {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .r-chip.active {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  /* Clean 2-column comparison rows */
+  .spot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .spot-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .spot-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .spot-title {
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .spot-temp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+  .compare-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 460px) {
+    .compare-2col { grid-template-columns: 1fr; }
+  }
+  .col-box {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .col-head {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+  }
+  .col-big {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .col-big.clear { color: var(--green-fg); }
+  .col-big.mix { color: var(--amber-fg); }
+  .col-big.snow { color: var(--blue-fg); }
+  .col-detail {
+    font-size: 13.5px;
+    color: var(--text-sub);
+  }
+
+  .foot {
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--text-sub);
+    opacity: 0.85;
+    line-height: 1.55;
+  }
+  .foot a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <h1>❄️ 부안 주말 날씨</h1>
+    <div class="stamp" id="stamp"></div>
+  </div>
+
+  <div class="day-strip" id="day-strip"></div>
+  <div class="verdict" id="verdict"></div>
+
+  <div class="section-label">이동 경로 선택 (3시간 내외)</div>
+  <div class="route-chips" id="route-chips"></div>
+
+  <div class="spot-list" id="spot-list"></div>
+
+  <div class="foot">
+    <div>기상청 단기 적설량(cm)은 보통 이틀 전 발표부터 수치가 나와요. 새 발표가 뜰 때마다 자동으로 반영됩니다.</div>
+    <div>출처: <a href="https://www.weather.go.kr/w/forecast/notice.do?stnId=146">기상청</a> · <a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · Open-Meteo · AccuWeather · Foreca · WindBorne · TMAP</div>
+  </div>
+</div>
+
+<script>
+const V2_DATA = {
+  updatedAt: "12.16 19:45",
+  days: [
+    {
+      id: "fri",
+      pillTitle: "금 12/18",
+      pillStatus: "맑음 0%",
+      pillSub: "하행 쾌적",
+      pillType: "ok",
+      verdictTitle: "금요일 저녁 서울 → 부안: 눈·비 걱정 0%",
+      verdictDesc: "4개 고속도로·국도 경로 모두 비나 눈 소식 없이 흐리기만 해요. 평소처럼 편하게 내려가셔도 됩니다."
+    },
+    {
+      id: "sat",
+      pillTitle: "토 12/19",
+      pillStatus: "맑음 0%",
+      pillSub: "부안 -2~4°C",
+      pillType: "ok",
+      verdictTitle: "토요일 부안·전북: 비·눈 없이 쌀쌀함",
+      verdictDesc: "종일 강수확률 0%예요. 다만 아침 최저 -4~-2°C로 추우니 겉옷만 따뜻하게 챙기세요."
+    },
+    {
+      id: "sun",
+      pillTitle: "일 12/20",
+      pillStatus: "눈·비 50~81%",
+      pillSub: "귀경길 주의",
+      pillType: "snow",
+      verdictTitle: "일요일 부안 → 서울: 오후~밤 눈·진눈깨비 집중",
+      verdictDesc: "서해안·서천 국도는 낮에 비/진눈깨비로 시작해 저녁 7시쯤 눈으로 바뀌고, 내륙(부여·천안)은 오후 2시부터 바로 눈 예보예요."
+    }
+  ],
+  routes: [
+    { id: "all", label: "전체 경로 요약" },
+    { id: "iksan", label: "A. 익산평택+서천공주 (3시간 1분)" },
+    { id: "seohaean", label: "B. 서해안고속도로 직통" },
+    { id: "seocheon", label: "C. 서천IC 하차→국도" },
+    { id: "gyeongbu", label: "D. 경부·천안논산·호남" }
+  ],
+  cards: {
+    fri: {
+      all: [
+        {
+          place: "서울 → 충남 → 부안 (전 경로)",
+          temp: "-3°C ~ 7°C",
+          kmaBig: "비·눈 없음",
+          kmaType: "clear",
+          kmaDesc: "구름많거나 흐림 · 강수 예보 없음",
+          intlBig: "강수확률 0~1%",
+          intlType: "clear",
+          intlDesc: "Apple Weather 0% · AccuWeather 1%"
+        }
+      ],
+      iksan: [
+        { place: "서울 → 포승JC → 부여 → 부안", temp: "-3°C ~ 7°C", kmaBig: "강수 없음", kmaType: "clear", kmaDesc: "12/18(금) 저녁 전 구간 비·눈 없음", intlBig: "0% (흐림)", intlType: "clear", intlDesc: "TMAP 약 3시간 1분(225km) · 노면 양호" }
+      ],
+      seohaean: [
+        { place: "서서울 → 서산 → 서천 → 부안", temp: "-3°C ~ 7°C", kmaBig: "강수 없음", kmaType: "clear", kmaDesc: "서해안 전 구간 비·눈 없음", intlBig: "0% (흐림)", intlType: "clear", intlDesc: "서산 -1/5°C · 서천 1/6°C · 바람 보통" }
+      ],
+      seocheon: [
+        { place: "서천IC 하차 → 군산·김제·부안 국도", temp: "1°C ~ 7°C", kmaBig: "강수 없음", kmaType: "clear", kmaDesc: "국도 구간 비·눈 없음", intlBig: "0% (흐림)", intlType: "clear", intlDesc: "저녁 기온 영상 1~4°C · 결빙 우려 적음" }
+      ],
+      gyeongbu: [
+        { place: "서울 → 천안·공주·익산 → 부안", temp: "-3°C ~ 7°C", kmaBig: "강수 없음", kmaType: "clear", kmaDesc: "내륙 구간 비·눈 없음", intlBig: "0% (흐림)", intlType: "clear", intlDesc: "천안 -2/4°C · 강수확률 0%" }
+      ]
+    },
+    sat: {
+      all: [
+        {
+          place: "부안 및 전라북도 전체",
+          temp: "-4°C ~ 4°C",
+          kmaBig: "비·눈 없음",
+          kmaType: "clear",
+          kmaDesc: "대체로 흐림(오전 가끔 구름많음)",
+          intlBig: "강수확률 0%",
+          intlType: "clear",
+          intlDesc: "부안 -2/4°C · 전주 -3/3°C · 무주 -4/2°C"
+        }
+      ]
+    },
+    sun: {
+      all: [
+        {
+          place: "전북 부안 (아침~밤)",
+          temp: "-2°C ~ 3°C",
+          kmaBig: "비 또는 눈 (cm 미발표)",
+          kmaType: "mix",
+          kmaDesc: "아침 06~09시~밤까지 비 또는 눈",
+          intlBig: "눈 76% · 12.4mm",
+          intlType: "snow",
+          intlDesc: "오후 1시~밤 눈(Apple·Open-Meteo) / 약한 비 56%(AccuWeather)"
+        },
+        {
+          place: "서해안고속도로 (서산·서천)",
+          temp: "-3°C ~ 4°C",
+          kmaBig: "충남 단기 추후 반영",
+          kmaType: "mix",
+          kmaDesc: "내일(17일) 발표부터 서해안 적설 반영",
+          intlBig: "낮 비 → 19시 눈 (58~72%)",
+          intlType: "mix",
+          intlDesc: "낮 2~4°C 비/진눈깨비 후 저녁 7시 눈 전환"
+        },
+        {
+          place: "내륙 고속도로 (부여·천안)",
+          temp: "-4°C ~ 3°C",
+          kmaBig: "내륙 단기 추후 반영",
+          kmaType: "snow",
+          kmaDesc: "내일(17일) 발표부터 적설량 확인",
+          intlBig: "오후 2시부터 바로 눈 (67~74%)",
+          intlType: "snow",
+          intlDesc: "해안보다 기온이 낮아 오후 2시부터 눈 예보"
+        },
+        {
+          place: "서울 · 수도권 도착",
+          temp: "-4°C ~ 4°C",
+          kmaBig: "수도권 단기 추후 반영",
+          kmaType: "mix",
+          kmaDesc: "내일(17일) 발표부터 적설량 확인",
+          intlBig: "낮 눈발 → 밤 눈 (50%)",
+          intlType: "snow",
+          intlDesc: "밤 영하 4°C 하강 · 도착 시 빙판길 유의"
+        }
+      ],
+      iksan: [
+        { place: "① 부안 출발 (12/20 오후)", temp: "-2°C ~ 3°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "기상청 아침~늦은 밤 비 또는 눈", intlBig: "73~76% · 눈", intlType: "snow", intlDesc: "오후 1시부터 눈(Open-Meteo 12.4mm)" },
+        { place: "② 부여 · 익산평택 구간", temp: "-2°C ~ 3°C", kmaBig: "내일(17일) 적설 발표", kmaType: "mix", kmaDesc: "단기예보 범위 진입 전", intlBig: "74% · 14시~ 눈", intlType: "snow", intlDesc: "오후 2시~밤 11시 눈(34~47%, 0~3°C)" },
+        { place: "③ 서서울 도착", temp: "-4°C ~ 4°C", kmaBig: "내일(17일) 적설 발표", kmaType: "mix", kmaDesc: "단기예보 범위 진입 전", intlBig: "50% · 밤 눈", intlType: "snow", intlDesc: "낮 눈발(39%) → 밤 눈(49%)" }
+      ],
+      seohaean: [
+        { place: "① 부안 · 군산 구간", temp: "-2°C ~ 3°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "기상청 아침~늦은 밤 비 또는 눈", intlBig: "73~76% · 눈", intlType: "snow", intlDesc: "오후 1시부터 눈 또는 진눈깨비" },
+        { place: "② 서천 · 서산 · 서해대교", temp: "-3°C ~ 4°C", kmaBig: "내일(17일) 적설 발표", kmaType: "mix", kmaDesc: "단기예보 범위 진입 전", intlBig: "58~72% · 비→눈", intlType: "mix", intlDesc: "낮 비/진눈깨비 → 19시 이후 눈 · 교량 결빙 주의" },
+        { place: "③ 서서울 도착", temp: "-4°C ~ 4°C", kmaBig: "내일(17일) 적설 발표", kmaType: "mix", kmaDesc: "단기예보 범위 진입 전", intlBig: "50% · 밤 눈", intlType: "snow", intlDesc: "밤 영하권(-4°C) 빙판 주의" }
+      ],
+      seocheon: [
+        { place: "① 부안 → 김제·군산·서천 국도", temp: "-2°C ~ 4°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "기상청 아침~늦은 밤 비 또는 눈", intlBig: "72% · 비→19시 눈", intlType: "mix", intlDesc: "서천 낮 2~4°C 비 후 19시 눈 전환. 눈 쌓이면 제설 느려 18시 전 통과 권장" },
+        { place: "② 서해안고속도로 합류 → 서울", temp: "-4°C ~ 4°C", kmaBig: "내일(17일) 적설 발표", kmaType: "mix", kmaDesc: "단기예보 범위 진입 전", intlBig: "50~58% · 눈비→눈", intlType: "snow", intlDesc: "서산 진눈깨비→눈 · 서울 밤 눈" }
+      ],
+      gyeongbu: [
+        { place: "① 부안 → 익산·전주 구간", temp: "-2°C ~ 3°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "전북 전역 비 또는 눈", intlBig: "전주 0~2.5cm · 정읍 2.5~5cm", intlType: "mix", intlDesc: "AccuWeather WinterCast 오전 눈·비 혼합" },
+        { place: "② 천안논산 · 경부(천안)", temp: "-4°C ~ 2°C", kmaBig: "내일(17일) 적설 발표", kmaType: "mix", kmaDesc: "단기예보 범위 진입 전", intlBig: "67% · 14시~ 바로 눈", intlType: "snow", intlDesc: "기온 0~1°C로 낮아 오후 2시부터 바로 눈 예보" },
+        { place: "③ 서울 도착", temp: "-4°C ~ 4°C", kmaBig: "내일(17일) 적설 발표", kmaType: "mix", kmaDesc: "단기예보 범위 진입 전", intlBig: "50% · 밤 눈", intlType: "snow", intlDesc: "밤 영하권(-4°C) 노면 결빙 주의" }
+      ]
+    }
+  }
+};
+
+let activeDay = "sun";
+let activeRoute = "all";
+
+function render() {
+  document.getElementById("stamp").textContent = "업데이트 " + V2_DATA.updatedAt;
+
+  const strip = document.getElementById("day-strip");
+  strip.textContent = "";
+  V2_DATA.days.forEach(d => {
+    const el = document.createElement("div");
+    el.className = `day-pill ${d.pillType}` + (d.id === activeDay ? " active" : "");
+    el.onclick = () => { activeDay = d.id; render(); };
+
+    const t = document.createElement("div");
+    t.className = "d-title";
+    t.textContent = d.pillTitle;
+    const s = document.createElement("div");
+    s.className = "d-status";
+    s.textContent = d.pillStatus;
+    const sub = document.createElement("div");
+    sub.className = "d-sub";
+    sub.textContent = d.pillSub;
+    el.append(t, s, sub);
+    strip.appendChild(el);
+  });
+
+  const dayObj = V2_DATA.days.find(d => d.id === activeDay);
+  const verdict = document.getElementById("verdict");
+  verdict.textContent = "";
+  const vt = document.createElement("div");
+  vt.className = "verdict-title";
+  vt.textContent = dayObj.verdictTitle;
+  const vd = document.createElement("div");
+  vd.className = "verdict-desc";
+  vd.textContent = dayObj.verdictDesc;
+  verdict.append(vt, vd);
+
+  const chips = document.getElementById("route-chips");
+  chips.textContent = "";
+  const routeBox = document.querySelector(".section-label");
+  if (activeDay === "sat") {
+    chips.style.display = "none";
+    routeBox.style.display = "none";
+  } else {
+    chips.style.display = "flex";
+    routeBox.style.display = "block";
+    V2_DATA.routes.forEach(r => {
+      const btn = document.createElement("button");
+      btn.className = "r-chip" + (r.id === activeRoute ? " active" : "");
+      btn.textContent = r.label;
+      btn.onclick = () => { activeRoute = r.id; render(); };
+      chips.appendChild(btn);
+    });
+  }
+
+  const list = document.getElementById("spot-list");
+  list.textContent = "";
+  const dayCards = V2_DATA.cards[activeDay] || {};
+  const items = dayCards[activeRoute] || dayCards.all || [];
+  items.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "spot-card";
+
+    const top = document.createElement("div");
+    top.className = "spot-top";
+    const pl = document.createElement("div");
+    pl.className = "spot-title";
+    pl.textContent = item.place;
+    const tm = document.createElement("div");
+    tm.className = "spot-temp";
+    tm.textContent = item.temp;
+    top.append(pl, tm);
+
+    const cols = document.createElement("div");
+    cols.className = "compare-2col";
+
+    const c1 = document.createElement("div");
+    c1.className = "col-box";
+    c1.innerHTML = `<div class="col-head">🇰🇷 한국 기상청</div>`;
+    const b1 = document.createElement("div");
+    b1.className = `col-big ${item.kmaType}`;
+    b1.textContent = item.kmaBig;
+    const d1 = document.createElement("div");
+    d1.className = "col-detail";
+    d1.textContent = item.kmaDesc;
+    c1.append(b1, d1);
+
+    const c2 = document.createElement("div");
+    c2.className = "col-box";
+    c2.innerHTML = `<div class="col-head">🌍 해외 모델 · Apple</div>`;
+    const b2 = document.createElement("div");
+    b2.className = `col-big ${item.intlType}`;
+    b2.textContent = item.intlBig;
+    const d2 = document.createElement("div");
+    d2.className = "col-detail";
+    d2.textContent = item.intlDesc;
+    c2.append(b2, d2);
+
+    cols.append(c1, c2);
+    card.append(top, cols);
+    list.appendChild(card);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
