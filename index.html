@@ -247,7 +247,7 @@
 
 <script>
 const V2_DATA = {
-  updatedAt: "12.17 05:00",
+  updatedAt: "12.17 11:00",
   days: [
     {
       id: "fri",
@@ -256,7 +256,7 @@ const V2_DATA = {
       pillSub: "하행 쾌적",
       pillType: "ok",
       verdictTitle: "금요일 저녁 서울 → 부안: 눈·비 걱정 0%",
-      verdictDesc: "기상청(12/17 05시 발표)과 해외 모델 모두 4개 경로 비·눈 예보가 없어요. 기온은 0~3°C 안팎으로 선선하고 노면도 양호합니다."
+      verdictDesc: "기상청(12/17 11시 발표)과 해외 모델 모두 4개 경로 비·눈 예보가 없어요. 기온은 0~3°C 안팎으로 선선하고 노면도 양호합니다."
     },
     {
       id: "sat",
@@ -270,11 +270,11 @@ const V2_DATA = {
     {
       id: "sun",
       pillTitle: "일 12/20",
-      pillStatus: "비·눈 36~64%",
-      pillSub: "오후~밤 주의",
+      pillStatus: "비·눈 36~60%",
+      pillSub: "오후~밤 약한 눈",
       pillType: "snow",
-      verdictTitle: "일요일 부안 → 서울: 기상청 비·눈 공식 포함 · 해외 모델은 완화",
-      verdictDesc: "기상청은 전북(아침~밤)·충남(오전~)·경기남부(낮~) 비 또는 눈을 예보했고, 해외 모델은 어제보다 눈 시점이 오후 늦게(16~19시)로 늦춰지고 적설 강도도 약해졌어요."
+      verdictTitle: "일요일 부안 → 서울: 기상청 비·눈 유지 · 해외 모델은 더 약해짐",
+      verdictDesc: "기상청(11시 발표)은 전북(아침~밤)·충남(오전~)·경기남부(낮~) 비 또는 눈을 유지했고, 해외 모델(Open-Meteo/Apple)은 새벽보다 강수확률과 강수량이 더 낮아져 큰 적설 없이 오후 늦게 약한 눈·진눈깨비 수준을 보고 있어요."
     }
   ],
   routes: [
@@ -332,10 +332,10 @@ const V2_DATA = {
           temp: "-2°C ~ 4°C",
           kmaBig: "비 또는 눈 (cm 미발표)",
           kmaType: "mix",
-          kmaDesc: "06~09시~밤 비 또는 눈 · 최저 -3~0 / 최고 1~4°C",
+          kmaDesc: "11시 발표 · 06~09시~밤 비 또는 눈 · 최저 -3~0 / 최고 1~4°C",
           intlBig: "눈 51% · 17~20시",
           intlType: "snow",
-          intlDesc: "Apple 17~20시 눈(2~3°C) / Open-Meteo 68%·0mm / AccuWeather 약한 비 56%"
+          intlDesc: "Apple 17~20시 눈(2~3°C) / Open-Meteo 33%·0.0mm(0cm) / AccuWeather 약한 비 56%"
         },
         {
           place: "서해안고속도로 (서산·서천)",
@@ -343,9 +343,9 @@ const V2_DATA = {
           kmaBig: "09~12시~ 비 또는 눈",
           kmaType: "mix",
           kmaDesc: "충남권 오전부터 비 또는 눈 (적설 cm 미발표)",
-          intlBig: "눈·눈날림 36~50%",
+          intlBig: "눈·눈날림 36~46%",
           intlType: "mix",
-          intlDesc: "서천 18~21시 눈(50%·2°C) / 서산 19~20시 눈날림(36%·2°C)"
+          intlDesc: "서천 19~21시 눈(46%·2°C) / 서산 눈날림(36%) · Open-Meteo 12~27%·0mm"
         },
         {
           place: "내륙 고속도로 (부여·천안)",
@@ -353,9 +353,9 @@ const V2_DATA = {
           kmaBig: "09~12시~ 비 또는 눈",
           kmaType: "mix",
           kmaDesc: "충남권 오전부터 비 또는 눈 (적설 cm 미발표)",
-          intlBig: "16~22시 눈·눈날림 (45~47%)",
-          intlType: "snow",
-          intlDesc: "부여 16시~ 눈날림·21시 눈(45%) / 천안 18~22시 눈(47%·0~1°C)"
+          intlBig: "17~20시 눈·눈날림 (43~45%)",
+          intlType: "mix",
+          intlDesc: "부여 17~20시 눈날림(45%) / 천안 눈(43%) · Open-Meteo 18~31%·0mm"
         },
         {
           place: "서울 · 경기남부 도착",
@@ -363,29 +363,29 @@ const V2_DATA = {
           kmaBig: "경기남부 12~15시~ 비/눈",
           kmaType: "mix",
           kmaDesc: "서울은 흐림 · 경기남부 낮부터 비 또는 눈",
-          intlBig: "서울 흐림 0% (밤 22%)",
+          intlBig: "서울 흐림 0% (Open-Meteo 10%)",
           intlType: "clear",
           intlDesc: "서울 밤 기온 -5°C 하강 · 교량·그늘 도로 살얼음 유의"
         }
       ],
       iksan: [
-        { place: "① 부안 출발 (12/20 오후)", temp: "-2°C ~ 4°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "전북 06~09시~밤 비 또는 눈", intlBig: "눈 51% · 17~20시", intlType: "snow", intlDesc: "Apple 17~20시 눈(2~3°C) · Open-Meteo 0mm" },
-        { place: "② 부여 · 익산평택 구간", temp: "-3°C ~ 4°C", kmaBig: "09~12시~ 비 또는 눈", kmaType: "mix", kmaDesc: "충남권 오전부터 비 또는 눈", intlBig: "45% · 16시~ 눈날림", intlType: "mix", intlDesc: "부여 16~20시 눈날림(1~3°C) 후 21시 눈" },
-        { place: "③ 경기남부 · 서울 도착", temp: "-5°C ~ 4°C", kmaBig: "경기남부 낮~ 비/눈", kmaType: "mix", kmaDesc: "서울은 흐림 · 경기남부 12~15시~ 비 또는 눈", intlBig: "서울 0% (밤 22%)", intlType: "clear", intlDesc: "도착 무렵 영하권(-5°C) 살얼음 주의" }
+        { place: "① 부안 출발 (12/20 오후)", temp: "-2°C ~ 4°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "전북 06~09시~밤 비 또는 눈", intlBig: "눈 51% · 17~20시", intlType: "snow", intlDesc: "Apple 17~20시 눈(2~3°C) · Open-Meteo 33%·0.0mm" },
+        { place: "② 부여 · 익산평택 구간", temp: "-4°C ~ 4°C", kmaBig: "09~12시~ 비 또는 눈", kmaType: "mix", kmaDesc: "충남권 오전부터 비 또는 눈", intlBig: "45% · 17~20시 눈날림", intlType: "mix", intlDesc: "부여 17~20시 눈날림(1~3°C) · Open-Meteo 31%·0.0mm" },
+        { place: "③ 경기남부 · 서울 도착", temp: "-5°C ~ 4°C", kmaBig: "경기남부 낮~ 비/눈", kmaType: "mix", kmaDesc: "서울은 흐림 · 경기남부 12~15시~ 비 또는 눈", intlBig: "서울 0% (Open-Meteo 10%)", intlType: "clear", intlDesc: "도착 무렵 영하권(-5°C) 살얼음 주의" }
       ],
       seohaean: [
-        { place: "① 부안 · 군산 구간", temp: "-2°C ~ 4°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "전북 06~09시~밤 비 또는 눈", intlBig: "눈 51% · 17~20시", intlType: "snow", intlDesc: "오후 5시 이후 눈 가능성(2~3°C)" },
-        { place: "② 서천 · 서산 · 서해대교", temp: "-4°C ~ 4°C", kmaBig: "09~12시~ 비 또는 눈", kmaType: "mix", kmaDesc: "충남권 오전부터 비 또는 눈", intlBig: "36~50% · 18시~ 눈", intlType: "mix", intlDesc: "서천 18~21시 눈(50%) · 서산 19~20시 눈날림(36%) · 교량 결빙 유의" },
-        { place: "③ 경기남부 · 서울 도착", temp: "-5°C ~ 4°C", kmaBig: "경기남부 낮~ 비/눈", kmaType: "mix", kmaDesc: "서울은 흐림 · 경기남부 12~15시~ 비 또는 눈", intlBig: "서울 0% (밤 22%)", intlType: "clear", intlDesc: "밤 영하권(-5°C) 빙판 주의" }
+        { place: "① 부안 · 군산 구간", temp: "-2°C ~ 4°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "전북 06~09시~밤 비 또는 눈", intlBig: "눈 51% · 17~20시", intlType: "snow", intlDesc: "오후 5시 이후 약한 눈 가능성(2~3°C)" },
+        { place: "② 서천 · 서산 · 서해대교", temp: "-4°C ~ 4°C", kmaBig: "09~12시~ 비 또는 눈", kmaType: "mix", kmaDesc: "충남권 오전부터 비 또는 눈", intlBig: "36~46% · 19시~ 눈", intlType: "mix", intlDesc: "서천 19~21시 눈(46%·2°C) · 서산 눈날림(36%) · 교량 결빙 유의" },
+        { place: "③ 경기남부 · 서울 도착", temp: "-5°C ~ 4°C", kmaBig: "경기남부 낮~ 비/눈", kmaType: "mix", kmaDesc: "서울은 흐림 · 경기남부 12~15시~ 비 또는 눈", intlBig: "서울 0% (Open-Meteo 10%)", intlType: "clear", intlDesc: "밤 영하권(-5°C) 빙판 주의" }
       ],
       seocheon: [
-        { place: "① 부안 → 김제·군산·서천 국도", temp: "-3°C ~ 4°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "전북 06시~ / 충남 09시~ 비 또는 눈", intlBig: "50~51% · 17~21시 눈", intlType: "snow", intlDesc: "서천 18~21시 눈(50%·2°C). 해 질 녘 전 통과 권장" },
-        { place: "② 서해안고속도로 합류 → 서울", temp: "-5°C ~ 4°C", kmaBig: "충남·경기남부 비/눈", kmaType: "mix", kmaDesc: "충남 오전~ / 경기남부 낮~ 비 또는 눈", intlBig: "서산 36% · 서울 0%", intlType: "mix", intlDesc: "서산 19~20시 눈날림 · 서울 도착 시 흐림" }
+        { place: "① 부안 → 김제·군산·서천 국도", temp: "-3°C ~ 4°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "전북 06시~ / 충남 09시~ 비 또는 눈", intlBig: "46~51% · 17~21시 눈", intlType: "snow", intlDesc: "서천 19~21시 눈(46%·2°C). 해 질 녘 전 통과 권장" },
+        { place: "② 서해안고속도로 합류 → 서울", temp: "-5°C ~ 4°C", kmaBig: "충남·경기남부 비/눈", kmaType: "mix", kmaDesc: "충남 오전~ / 경기남부 낮~ 비 또는 눈", intlBig: "서산 36% · 서울 0%", intlType: "mix", intlDesc: "서산 눈날림(Open-Meteo 12%) · 서울 도착 시 흐림" }
       ],
       gyeongbu: [
-        { place: "① 부안 → 익산·전주 구간", temp: "-3°C ~ 4°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "전북 06~09시~밤 비 또는 눈", intlBig: "전주 진눈깨비 64%", intlType: "mix", intlDesc: "전주 15~23시 눈·이슬비(0~3°C) · 정읍 16~22시 눈(59%)" },
-        { place: "② 천안논산 · 경부(천안)", temp: "-5°C ~ 3°C", kmaBig: "09~12시~ 비 또는 눈", kmaType: "mix", kmaDesc: "충남권 오전부터 비 또는 눈", intlBig: "47% · 18~22시 눈", intlType: "snow", intlDesc: "천안 18~22시 눈(0~1°C) · Open-Meteo 적설 0.0cm" },
-        { place: "③ 경기남부 · 서울 도착", temp: "-5°C ~ 4°C", kmaBig: "경기남부 낮~ 비/눈", kmaType: "mix", kmaDesc: "서울은 흐림 · 경기남부 12~15시~ 비 또는 눈", intlBig: "서울 0% (밤 22%)", intlType: "clear", intlDesc: "밤 영하권(-5°C) 노면 결빙 주의" }
+        { place: "① 부안 → 익산·전주 구간", temp: "-3°C ~ 4°C", kmaBig: "비 또는 눈 (cm 대기)", kmaType: "mix", kmaDesc: "전북 06~09시~밤 비 또는 눈", intlBig: "전주 눈 60% · 정읍 56%", intlType: "mix", intlDesc: "전주 15~21시 눈(0~3°C, Open-Meteo 1.9mm) · 정읍 17~21시 눈" },
+        { place: "② 천안논산 · 경부(천안)", temp: "-5°C ~ 3°C", kmaBig: "09~12시~ 비 또는 눈", kmaType: "mix", kmaDesc: "충남권 오전부터 비 또는 눈", intlBig: "천안 눈 43%", intlType: "mix", intlDesc: "천안 43% · Open-Meteo 18%·적설 0.0cm" },
+        { place: "③ 경기남부 · 서울 도착", temp: "-5°C ~ 4°C", kmaBig: "경기남부 낮~ 비/눈", kmaType: "mix", kmaDesc: "서울은 흐림 · 경기남부 12~15시~ 비 또는 눈", intlBig: "서울 0% (Open-Meteo 10%)", intlType: "clear", intlDesc: "밤 영하권(-5°C) 노면 결빙 주의" }
       ]
     }
   }
