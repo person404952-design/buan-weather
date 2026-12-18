@@ -247,7 +247,7 @@
 
 <script>
 const V2_DATA = {
-  updatedAt: "12.18 11:00",
+  updatedAt: "12.18 17:00",
   days: [
     {
       id: "fri",
@@ -256,25 +256,25 @@ const V2_DATA = {
       pillSub: "하행 쾌적",
       pillType: "ok",
       verdictTitle: "오늘 저녁 서울 → 부안: 눈·비 걱정 0%",
-      verdictDesc: "기상청(12/18 11시 발표)과 해외 모델 모두 4개 경로 비·눈 예보가 없어요. 오늘 충남권 강한 바람만 유의하세요."
+      verdictDesc: "기상청(12/18 17시 최종 발표)과 Apple Weather(0%)·Open-Meteo 모두 4개 경로 비·눈 예보가 없어요. 쾌적한 하행길 되세요!"
     },
     {
       id: "sat",
       pillTitle: "토 12/19",
       pillStatus: "맑음 0%",
-      pillSub: "부안 -2~3°C",
+      pillSub: "부안 -1~4°C",
       pillType: "ok",
       verdictTitle: "토요일 부안·전북: 비·눈 없이 쌀쌀함",
-      verdictDesc: "종일 강수 예보 없이 구름만 많아요. 아침 최저 -5~-2°C로 추우니 겉옷 따뜻하게 챙기시고, 아침 도로 살얼음만 조심하세요."
+      verdictDesc: "종일 강수 예보 없이 구름만 많아요. 아침 최저 -5~-1°C로 추우니 겉옷 따뜻하게 챙기시고, 아침 도로 살얼음만 조심하세요."
     },
     {
       id: "sun",
       pillTitle: "일 12/20",
-      pillStatus: "더 약해짐",
+      pillStatus: "전북내륙 더 약화",
       pillSub: "서해안 제외",
       pillType: "warn",
-      verdictTitle: "일요일 부안 → 서울: 해외 모델 비도 0mm대로 약화!",
-      verdictDesc: "기상청(11시 발표)은 새벽과 동일하게 전북내륙(동부 1~5cm · 동부 제외 내륙 1~3cm)과 대전·세종·충남남동부(1cm 안팎)에만 비·눈을 예보했고, 부안·충남서해안·서울은 제외됐어요. 특히 Open-Meteo(ECMWF)의 부안·전주 비 예보도 0.0~0.1mm 수준으로 크게 줄었고 Apple Weather는 전 지점 0%예요."
+      verdictTitle: "일요일 부안 → 서울: 서해안 제외 · 내륙만 소량",
+      verdictDesc: "기상청(17시 발표)은 낮~밤 전북내륙(동부 1~5cm · 그 외 내륙 1cm 안팎으로 오전보다 약화)과 대전·세종·충남남동부(1~3cm)에만 비·눈을 예보했고, 부안·충남서해안·천안·서울은 제외됐어요. Apple Weather는 전 지점 0%, Open-Meteo(ECMWF)도 전 지점 적설 0.0cm(부안 14% · 0.0mm)예요."
     }
   ],
   routes: [
@@ -289,13 +289,13 @@ const V2_DATA = {
       all: [
         {
           place: "서울 → 충남 → 부안 (전 경로)",
-          temp: "-2°C ~ 4°C",
+          temp: "-3°C ~ 6°C",
           kmaBig: "비·눈 없음",
           kmaType: "clear",
-          kmaDesc: "12/18 11시 발표 · 가끔 구름많다가 밤부터 흐려짐 (충남권 강풍 유의)",
+          kmaDesc: "12/18 17시 발표 · 가끔 구름많다가 밤부터 흐려짐",
           intlBig: "강수확률 0%",
           intlType: "clear",
-          intlDesc: "Apple Weather 0% · Open-Meteo 저녁 0% (0.0mm · 0.0cm)"
+          intlDesc: "Apple Weather 전 지점 0% · Open-Meteo 적설 0.0cm"
         }
       ],
       iksan: [
@@ -315,13 +315,13 @@ const V2_DATA = {
       all: [
         {
           place: "부안 및 전라북도 전체",
-          temp: "-5°C ~ 5°C",
+          temp: "-5°C ~ 6°C",
           kmaBig: "비·눈 없음",
           kmaType: "clear",
-          kmaDesc: "대체로 흐림(오전 가끔 구름많음) · -5~5°C · 아침 살얼음 유의",
-          intlBig: "강수확률 0~4%",
+          kmaDesc: "대체로 흐림(오전 가끔 구름많음) · -5~6°C · 아침 살얼음 유의",
+          intlBig: "강수확률 0~2%",
           intlType: "clear",
-          intlDesc: "부안 -2/3°C (Apple 0%) · Open-Meteo 부안 2% · 0.0mm · 적설 0.0cm"
+          intlDesc: "부안 -1/4°C (Apple 0%) · Open-Meteo 부안 2% · 0.0mm · 적설 0.0cm"
         }
       ]
     },
@@ -329,62 +329,62 @@ const V2_DATA = {
       all: [
         {
           place: "전북 부안 (전북서해안)",
-          temp: "-3°C ~ 4°C",
+          temp: "-3°C ~ 3°C",
           kmaBig: "적설 대상 제외 (내륙만 눈)",
           kmaType: "clear",
-          kmaDesc: "11시 발표 · 12~24시 전북내륙만 비/눈 (동부 1~5cm · 동부 제외 내륙 1~3cm · 서해안 제외)",
+          kmaDesc: "17시 발표 · 12~24시 전북내륙만 비/눈 (동부 1~5cm · 그 외 내륙 1cm 안팎 · 서해안 제외)",
           intlBig: "Apple 0% · ECMWF 0.0mm",
           intlType: "clear",
-          intlDesc: "Apple 종일 0%(-3~4°C) · Open-Meteo 20% 0.0mm(적설 0.0cm)로 대폭 약화"
+          intlDesc: "Apple 종일 0%(-3~3°C) · Open-Meteo 14% 0.0mm(적설 0.0cm)"
         },
         {
           place: "서해안고속도로 (서산·서천)",
-          temp: "-5°C ~ 3°C",
+          temp: "-5°C ~ 4°C",
           kmaBig: "강수·적설 제외",
           kmaType: "clear",
-          kmaDesc: "11시 발표 · 충남은 대전·세종·충남남동부만 비/눈 (서해안 제외)",
+          kmaDesc: "17시 발표 · 충남은 대전·세종·충남남동부만 비/눈 (서해안 제외)",
           intlBig: "Apple 0% · ECMWF 0.0mm",
           intlType: "clear",
-          intlDesc: "Apple 서산·서천 0% · Open-Meteo 서산 6% 0.0mm / 서천 18% 0.0mm(적설 0cm)"
+          intlDesc: "Apple 서산·서천 0% · Open-Meteo 서산 4% 0.0mm / 서천 8% 0.0mm(적설 0cm)"
         },
         {
           place: "내륙 고속도로 (부여·천안·대전)",
           temp: "-6°C ~ 3°C",
-          kmaBig: "충남남동부 1cm 안팎",
+          kmaBig: "충남남동부 1~3cm",
           kmaType: "mix",
-          kmaDesc: "12~21시 대전·세종·충남남동부 비/눈 5mm 미만 · 1cm 안팎 (천안 제외)",
+          kmaDesc: "12~21시 대전·세종·충남남동부 비/눈 5mm 미만 · 1~3cm (천안 제외)",
           intlBig: "Apple 0% · ECMWF 0.0mm",
           intlType: "clear",
-          intlDesc: "Apple 천안·부여 0% · Open-Meteo 천안 14% 0.0mm / 부여 24% 0.0mm(적설 0cm)"
+          intlDesc: "Apple 천안·부여 0% · Open-Meteo 천안 11% 0.0mm / 부여 12% 0.0mm(적설 0cm)"
         },
         {
           place: "서울 · 경기남부 도착",
-          temp: "-7°C ~ 6°C",
+          temp: "-7°C ~ 2°C",
           kmaBig: "비·눈 없음 (흐림)",
           kmaType: "clear",
-          kmaDesc: "11시 발표 · 수도권 비·눈 예보 없음 · 아침 살얼음만 유의",
+          kmaDesc: "17시 발표 · 수도권 비·눈 예보 없음 · 밤 살얼음만 유의",
           intlBig: "강수확률 0~2%",
           intlType: "clear",
           intlDesc: "Apple 서울 0%(-7~2°C) · Open-Meteo 2% · 0.0mm · 적설 0.0cm"
         }
       ],
       iksan: [
-        { place: "① 부안 출발 (12/20 오후)", temp: "-3°C ~ 4°C", kmaBig: "전북서해안 적설 제외", kmaType: "clear", kmaDesc: "12~24시 전북내륙만 비/눈(동부 제외 내륙 1~3cm · 동부 1~5cm)", intlBig: "Apple 0% · ECMWF 0.0mm", intlType: "clear", intlDesc: "Apple 0% · Open-Meteo 부안 20% 0.0mm(적설 0cm)" },
-        { place: "② 부여 · 익산평택 구간", temp: "-5°C ~ 3°C", kmaBig: "남동부 인접 1cm 안팎", kmaType: "mix", kmaDesc: "12~21시 대전·세종·충남남동부 비/눈 1cm 안팎", intlBig: "Apple 0% · ECMWF 0.0mm", intlType: "clear", intlDesc: "Apple 부여 0% · Open-Meteo 부여 24% 0.0mm(적설 0cm)" },
+        { place: "① 부안 출발 (12/20 오후)", temp: "-3°C ~ 3°C", kmaBig: "전북서해안 적설 제외", kmaType: "clear", kmaDesc: "12~24시 전북내륙만 비/눈(동부 1~5cm · 그 외 내륙 1cm 안팎)", intlBig: "Apple 0% · ECMWF 0.0mm", intlType: "clear", intlDesc: "Apple 0% · Open-Meteo 부안 14% 0.0mm(적설 0cm)" },
+        { place: "② 부여 · 익산평택 구간", temp: "-5°C ~ 3°C", kmaBig: "남동부 인접 1~3cm", kmaType: "mix", kmaDesc: "12~21시 대전·세종·충남남동부 비/눈 1~3cm", intlBig: "Apple 0% · ECMWF 0.0mm", intlType: "clear", intlDesc: "Apple 부여 0% · Open-Meteo 부여 12% 0.0mm(적설 0cm)" },
         { place: "③ 경기남부 · 서울 도착", temp: "-7°C ~ 2°C", kmaBig: "비·눈 없음 (흐림)", kmaType: "clear", kmaDesc: "수도권 강수 예보 없음", intlBig: "강수확률 0%", intlType: "clear", intlDesc: "Apple 서울 0% · 밤 영하권(-7°C) 교량·그늘 살얼음만 주의" }
       ],
       seohaean: [
-        { place: "① 부안 · 군산 구간", temp: "-3°C ~ 4°C", kmaBig: "전북서해안 제외", kmaType: "clear", kmaDesc: "전북내륙만 비/눈(1~3cm), 부안 해안권 제외", intlBig: "Apple 0% · ECMWF 0.0mm", intlType: "clear", intlDesc: "Apple 0% · Open-Meteo 부안 0.0mm(적설 0cm)" },
-        { place: "② 서천 · 서산 · 서해대교", temp: "-5°C ~ 3°C", kmaBig: "비·눈 없음 (제외)", kmaType: "clear", kmaDesc: "충남은 대전·세종·남동부만 비/눈", intlBig: "Apple 0% · ECMWF 0.0mm", intlType: "clear", intlDesc: "Apple 서천·서산 0% · 4개 경로 중 눈 영향이 가장 적음" },
+        { place: "① 부안 · 군산 구간", temp: "-3°C ~ 3°C", kmaBig: "전북서해안 제외", kmaType: "clear", kmaDesc: "전북내륙만 비/눈(1cm 안팎), 부안 해안권 제외", intlBig: "Apple 0% · ECMWF 0.0mm", intlType: "clear", intlDesc: "Apple 0% · Open-Meteo 부안 0.0mm(적설 0cm)" },
+        { place: "② 서천 · 서산 · 서해대교", temp: "-5°C ~ 4°C", kmaBig: "비·눈 없음 (제외)", kmaType: "clear", kmaDesc: "충남은 대전·세종·남동부만 비/눈", intlBig: "Apple 0% · ECMWF 0.0mm", intlType: "clear", intlDesc: "Apple 서천·서산 0% · 4개 경로 중 눈 영향이 가장 적음" },
         { place: "③ 경기남부 · 서울 도착", temp: "-7°C ~ 2°C", kmaBig: "비·눈 없음 (흐림)", kmaType: "clear", kmaDesc: "수도권 강수 예보 없음", intlBig: "강수확률 0%", intlType: "clear", intlDesc: "Apple 서울 0% · 밤 영하권 살얼음만 주의" }
       ],
       seocheon: [
-        { place: "① 부안 → 김제·군산·서천 국도", temp: "-5°C ~ 4°C", kmaBig: "전북내륙 1~3cm 인접", kmaType: "mix", kmaDesc: "12~24시 김제 등 내륙 1~3cm, 서천·부안은 제외", intlBig: "Apple 0% · ECMWF 0.0mm", intlType: "clear", intlDesc: "Apple 0% · Open-Meteo 0.0mm(적설 0cm) · 낮 이동 수월" },
+        { place: "① 부안 → 김제·군산·서천 국도", temp: "-5°C ~ 4°C", kmaBig: "전북내륙 1cm 안팎", kmaType: "mix", kmaDesc: "12~24시 김제 등 내륙 1cm 안팎, 서천·부안은 제외", intlBig: "Apple 0% · ECMWF 0.0mm", intlType: "clear", intlDesc: "Apple 0% · Open-Meteo 0.0mm(적설 0cm) · 낮 이동 수월" },
         { place: "② 서해안고속도로 합류 → 서울", temp: "-7°C ~ 2°C", kmaBig: "비·눈 없음", kmaType: "clear", kmaDesc: "서산·수도권 전 구간 강수 예보 없음", intlBig: "강수확률 0%", intlType: "clear", intlDesc: "Apple 서산·서울 0% · Open-Meteo 0.0mm" }
       ],
       gyeongbu: [
-        { place: "① 부안 → 익산·전주 구간", temp: "-5°C ~ 4°C", kmaBig: "전북내륙 1~5cm", kmaType: "mix", kmaDesc: "12~24시 전북내륙 비/눈(동부 제외 1~3cm · 동부 1~5cm)", intlBig: "Apple 0% · ECMWF 비 0.1mm", intlType: "mix", intlDesc: "Apple 전주 0% · Open-Meteo 전주 39% 0.1mm·정읍 0.0mm(적설 0cm)" },
-        { place: "② 천안논산 · 경부(천안)", temp: "-6°C ~ 1°C", kmaBig: "대전·충남남동부 1cm 안팎", kmaType: "mix", kmaDesc: "12~21시 대전·세종·충남남동부 1cm 안팎 (천안 제외)", intlBig: "강수확률 0%", intlType: "clear", intlDesc: "Apple 천안 0% · Open-Meteo 천안 14% 0.0mm(적설 0cm)" },
+        { place: "① 부안 → 익산·전주 구간", temp: "-4°C ~ 2°C", kmaBig: "전북내륙 1~5cm", kmaType: "mix", kmaDesc: "12~24시 전북내륙 비/눈(동부 1~5cm · 그 외 내륙 1cm 안팎)", intlBig: "Apple 0% · ECMWF 비 0.1mm", intlType: "mix", intlDesc: "Apple 전주 0% · Open-Meteo 전주 31% 0.1mm·정읍 0.0mm(적설 0cm)" },
+        { place: "② 천안논산 · 경부(천안)", temp: "-6°C ~ 2°C", kmaBig: "대전·충남남동부 1~3cm", kmaType: "mix", kmaDesc: "12~21시 대전·세종·충남남동부 1~3cm (천안 제외)", intlBig: "강수확률 0%", intlType: "clear", intlDesc: "Apple 천안 0% · Open-Meteo 천안 11% 0.0mm(적설 0cm)" },
         { place: "③ 경기남부 · 서울 도착", temp: "-7°C ~ 2°C", kmaBig: "비·눈 없음 (흐림)", kmaType: "clear", kmaDesc: "수도권 강수 예보 없음", intlBig: "강수확률 0%", intlType: "clear", intlDesc: "밤 영하권(-7°C) 빙판·살얼음 주의" }
       ]
     }
